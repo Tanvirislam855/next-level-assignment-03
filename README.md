@@ -5,25 +5,17 @@
 EventHive is a PostgreSQL database project for a small event booking system.
 
 It stores users,events and bookings,and answers practical questions such as which events have never been booked, which tech events still have seats,and how much confirmed bookings have earned.
-
-The project shows relational design (primary keys,foreign keys, constraints) together with the four core SQL query types: joins, existence checks,filtering and grouping.
+The project shows relational design (primary keys, foreign keys, constraints) and the four core SQL query types: joins, existence checks, filtering, and grouping.
 
 ## Design Considerations
 
 The database has three tables: users,events and bookings.
-
-One user can book the same event more than once,and one event can be booked by many users.
-
+One user can book the same event more than once,and many users can book one event.
 Roles and booking statuses use CHECK constraints instead of ENUM types,so the allowed values are easy to change later.
-
 A booking keeps its total price as it was on the day of booking.A later change to an event's ticket price does not change old bookings.
-
 The number of available seats always stays between zero and the total number of seats.
-
 Passwords are stored as hashes, never as plain text.
-
 Every table has created_at and updated_at timestamps that fill in automatically.
-
 SQL keywords are written in UPPERCASE and every table has a short alias to keep the queries readable.
 
 ## Database Tables
