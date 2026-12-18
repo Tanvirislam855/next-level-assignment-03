@@ -70,9 +70,10 @@ Attributes:
 * Event → Bookings | 1:N | N:1 | An event can receive zero or more bookings.Each booking is for one event. 
 * Users ↔ Events (attendance) | M:N | M:N | A user can attend many events and an event can have many attendees.The bookings table sits in the middle and holds the extra data such as ticket count,status and total price.
 
+
 ## ERD
 
-EventHive ERD (https://drawsql.app/teams/tanvir855/diagrams/eventhive)
+[EventHive Event Booking ERD](https://drawsql.app/teams/tanvir855/diagrams/eventhive)
 
 ## queries.sql Explanation
 
