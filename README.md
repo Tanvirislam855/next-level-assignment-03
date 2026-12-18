@@ -5,19 +5,18 @@
 EventHive is a PostgreSQL database project for a small event booking system.
 
 It stores users,events and bookings,and answers practical questions such as which events have never been booked, which tech events still have seats,and how much confirmed bookings have earned.
-The project shows relational design (primary keys, foreign keys, constraints) and the four core SQL query types: joins, existence checks, filtering, and grouping.
+The project shows relational design (primary keys,foreign keys,constraints) and the four core SQL query types: joins,existence checks,filtering,and grouping.
 
 ## Design Considerations
 
-The database has three tables: users,events and bookings.
+The database has three tables: users,events,and bookings.
 One user can book the same event more than once,and many users can book one event.
 Roles and booking statuses use CHECK constraints instead of ENUM types,so the allowed values are easy to change later.
 A booking keeps its total price as it was on the day of booking.A later change to an event's ticket price does not change old bookings.
 The number of available seats always stays between zero and the total number of seats.
 Passwords are stored as hashes, never as plain text.
 Every table has created_at and updated_at timestamps that fill in automatically.
-SQL keywords are written in UPPERCASE and every table has a short alias to keep the queries readable.
-
+SQL keywords are written in UPPERCASE. Table names are written in full to keep the queries easy to read.
 ## Database Tables
 
 ### Users Table
@@ -25,42 +24,42 @@ SQL keywords are written in UPPERCASE and every table has a short alias to keep 
 Stores the people who use EventHive.
 
 Attributes:
-- id (Primary Key, auto-generated)
+- id (Primary Key,auto-generated)
 - name (required)
-- email (Unique, required)
-- password (required, hashed)
-- role (attendee or organizer, default attendee)
-- created_at, updated_at
+- email (Unique,required)
+- password (required,hashed)
+- role (attendee or organizer,default attendee)
+- created_at,updated_at
 
 ### Events Table
 
 Stores the events that organizers create.
 
 Attributes:
-- id (Primary Key, auto-generated)
-- title (required, not unique because different events can share a title)
+- id (Primary Key,auto-generated)
+- title (required,not unique because different events can share a title)
 - description (required)
 - category (required)
-- date (date and time, required)
+- date (date and time,required)
 - location (required)
 - total_seats (greater than 0)
 - available_seats (between 0 and total_seats)
 - price (0 or more, two decimal places)
 - organizer_id (Foreign Key referencing Users)
-- created_at, updated_at
+- created_at,updated_at
 
 ### Bookings Table
 
 Stores every time a user books tickets for an event.It links users and events.
 
 Attributes:
-- id (Primary Key, auto-generated)
+- id (Primary Key,auto-generated)
 - event_id (Foreign Key referencing Events)
 - attendee_id (Foreign Key referencing Users)
 - tickets_booked (at least 1)
-- total_price (0 or more, fixed at booking time)
-- status (confirmed or cancelled, default confirmed)
-- created_at, updated_at
+- total_price (0 or more,fixed at booking time)
+- status (confirmed or cancelled,default confirmed)
+- created_at,updated_at
 
 ## Table Relationships
 
@@ -105,7 +104,7 @@ Requirement:
 List tech events that still have seats and start on or after 2027-02-01 09:00:00+06.
 
 Explanation:
-Three conditions are joined with AND: the category is tech, available_seats is above zero, and the start time is on or after the fixed cutoff (the cutoff itself is included).
+Three conditions are joined with AND: the category is tech,available_seats is above zero,and the start time is on or after the fixed cutoff (the cutoff itself is included).
 An event with no seats left is filtered out even if it starts later.
 The result is sorted by start time, then by event ID.
 
@@ -124,8 +123,8 @@ The result is sorted by revenue (highest first), then by event ID.
 
 - Clean three-table design with proper keys and constraints
 - Ticket price snapshot stored at booking time
-- Use of INNER JOIN, NOT EXISTS, WHERE, GROUP BY, HAVING, COUNT and SUM
-- Queries tested in PostgreSQL against a small sample dataset (5 users, 7 events, 15 bookings)
+- Use of INNER JOIN,NOT EXISTS,WHERE,GROUP BY,HAVING,COUNT and SUM
+- Queries tested in PostgreSQL against a small sample dataset (5 users,7 events,15 bookings)
 
 ## Viva Video
 
