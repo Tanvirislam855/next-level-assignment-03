@@ -81,7 +81,7 @@ Attributes:
 
 ## ERD
 
-EventHive ERD (drawSQL/Lucidchart/diagrams.net link — paste your public share link here)
+EventHive ERD (https://drawsql.app/teams/tanvir855/diagrams/eventhive)
 
 ## queries.sql Explanation
 
