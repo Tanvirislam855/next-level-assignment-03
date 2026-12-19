@@ -1,5 +1,5 @@
 -- Query 1: Booking history (all bookings, including cancelled)
-SELECT
+select
     bookings.id AS booking_id,
     users.name AS attendee_name,
     events.id AS event_id,
@@ -7,46 +7,46 @@ SELECT
     bookings.tickets_booked,
     bookings.total_price,
     bookings.status
-FROM bookings
-INNER JOIN users ON users.id = bookings.attendee_id
-INNER JOIN events ON events.id = bookings.event_id
-ORDER BY bookings.id;
+from bookings
+inner join users on users.id = bookings.attendee_id
+inner join events on events.id = bookings.event_id
+order by bookings.id;
 
--- Query 2: Events that never got any booking
-SELECT
+-- Query 2: Events with no booking history
+select
     events.id AS event_id,
     events.title,
     events.category
-FROM events
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM bookings
-    WHERE bookings.event_id = events.id
+from events
+where not exists (
+    select 1
+    from bookings
+    where bookings.event_id = events.id
 )
-ORDER BY events.id;
+order by events.id;
 
--- Query 3: Tech events with seats left, from cutoff time
-SELECT
+-- Query 3: Available tech events
+select
     events.id AS event_id,
     events.title,
     events.available_seats,
     events.price
-FROM events
-WHERE events.category = 'tech'
-  AND events.available_seats >= 1
-  AND events.date >= TIMESTAMP WITH TIME ZONE '2027-02-01 09:00:00+06'
-ORDER BY events.date ASC, events.id ASC;
+from events
+where events.category = 'tech'
+  and events.available_seats >= 1
+  and events.date >= timestamp with time zone '2027-02-01 09:00:00+06'
+order by events.date asc, events.id asc;
 
--- Query 4: Sales for events with more than 2 confirmed bookings
-SELECT
+-- Query 4: Ticket sales and revenue
+select
     events.id AS event_id,
     events.title,
-    COUNT(bookings.id) AS confirmed_bookings,
-    SUM(bookings.tickets_booked) AS tickets_sold,
-    SUM(bookings.total_price) AS revenue
-FROM events
-INNER JOIN bookings ON bookings.event_id = events.id
-WHERE bookings.status = 'confirmed'
-GROUP BY events.id, events.title
-HAVING COUNT(bookings.id) > 2
-ORDER BY revenue DESC, events.id ASC;
+    count(bookings.id) AS confirmed_bookings,
+    sum(bookings.tickets_booked) AS tickets_sold,
+    sum(bookings.total_price) AS revenue
+from events
+inner join bookings on bookings.event_id = events.id
+where bookings.status = 'confirmed'
+group by events.id, events.title
+having count(bookings.id) > 2
+order by revenue desc, events.id asc;
