@@ -1,9 +1,9 @@
 -- Query 1: Booking history (all bookings, including cancelled)
 select
-    bookings.id AS booking_id,
-    users.name AS attendee_name,
-    events.id AS event_id,
-    events.title AS event_title,
+    bookings.id as booking_id,
+    users.name as attendee_name,
+    events.id as event_id,
+    events.title as event_title,
     bookings.tickets_booked,
     bookings.total_price,
     bookings.status
@@ -14,7 +14,7 @@ order by bookings.id;
 
 -- Query 2: Events with no booking history
 select
-    events.id AS event_id,
+    events.id as event_id,
     events.title,
     events.category
 from events
@@ -27,7 +27,7 @@ order by events.id;
 
 -- Query 3: Available tech events
 select
-    events.id AS event_id,
+    events.id as event_id,
     events.title,
     events.available_seats,
     events.price
@@ -39,11 +39,11 @@ order by events.date asc, events.id asc;
 
 -- Query 4: Ticket sales and revenue
 select
-    events.id AS event_id,
+    events.id as event_id,
     events.title,
-    count(bookings.id) AS confirmed_bookings,
-    sum(bookings.tickets_booked) AS tickets_sold,
-    sum(bookings.total_price) AS revenue
+    count(bookings.id) as confirmed_bookings,
+    sum(bookings.tickets_booked) as tickets_sold,
+    sum(bookings.total_price) as revenue
 from events
 inner join bookings on bookings.event_id = events.id
 where bookings.status = 'confirmed'
