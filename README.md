@@ -128,6 +128,7 @@ The result is sorted by revenue (highest first), then by event ID.
 - Queries tested in PostgreSQL against a small sample dataset (5 users,7 events,15 bookings)
 
 ## Viva Video
+YouTube Playlist Link https://www.youtube.com/playlist?list=PLKTg2GRXUVPY
 
 
 
